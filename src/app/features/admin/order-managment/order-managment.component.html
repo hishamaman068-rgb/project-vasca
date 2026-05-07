@@ -1,0 +1,153 @@
+<div class="order-container">
+
+  <h2>Order Management</h2>
+
+
+  <div *ngIf="orders.length === 0">
+
+    <p>No orders available</p>
+
+  </div>
+  <div
+    class="order-card"
+    *ngFor="let order of orders"
+  >
+    <div class="order-header">
+
+      <h3>
+        Order #{{ order.id }}
+      </h3>
+
+      <p>
+        {{ order.date | date:'medium' }}
+      </p>
+
+    </div>
+    <div class="customer-info">
+
+      <p>
+        <strong>User:</strong>
+        {{ order.userEmail }}
+      </p>
+
+    </div>
+    <div class="items">
+
+      <div
+        class="item"
+        *ngFor="let item of order.items"
+      >
+
+        <img
+          [src]="item.product.imageUrl"
+          alt="product"
+        >
+
+        <div>
+
+          <p>
+            {{ item.product.name }}
+          </p>
+
+          <p>
+            ₹{{ item.product.price }}
+          </p>
+
+          <p>
+            Qty:
+            {{ item.quantity }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+    <div class="payment">
+
+      <p>
+        <strong>Payment:</strong>
+        {{ order.paymentMethod }}
+      </p>
+      <p
+        *ngIf="
+          order.paymentStatus === 'Paid'
+        "
+        class="paid"
+      >
+        Paid
+      </p>
+      <p
+        *ngIf="
+          order.paymentStatus === 'Pending'
+        "
+        class="pending"
+      >
+        Cash on Delivery
+      </p>
+
+    </div>
+    <div class="status-section">
+
+     
+      <span
+
+        class="status-badge"
+
+        [class.pending]="
+          order.status === 'Pending'
+        "
+
+        [class.shipped]="
+          order.status === 'Shipped'
+        "
+
+        [class.delivered]="
+          order.status === 'Delivered'
+        "
+
+        [class.cancelled]="
+          order.status === 'Cancelled'
+        "
+        >
+        {{ order.status || 'Pending' }}
+
+      </span>
+      <select
+
+        [value]="order.status || 'Pending'"
+
+        #statusSelect
+
+        (change)="
+          updateStatus(
+            order,
+            statusSelect.value
+          )
+        "
+
+      >
+
+        <option value="Pending">
+          Pending
+        </option>
+
+        <option value="Shipped">
+          Shipped
+        </option>
+
+        <option value="Delivered">
+          Delivered
+        </option>
+
+        <option value="Cancelled">
+          Cancelled
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+</div>

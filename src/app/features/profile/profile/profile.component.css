@@ -1,0 +1,107 @@
+.profile-wrapper {
+  background-color: #edeaeaa2;
+  color: rgb(20, 2, 2);
+  padding: 40px;
+  font-family: 'Poppins', sans-serif;
+  min-height: 90vh;
+}
+
+h1, h2 {
+  color: rgb(29, 9, 9);
+  text-align: center;
+}
+
+.error-text {
+  color: red;
+  font-size: 12px;
+  display: block;
+  margin-top: 5px;
+}
+
+.edit-section {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.save-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.save-btn:disabled {
+  background-color: #94d3a2;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background-color: #dc3545;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.info-section {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.info-section p {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.info-section button {
+  margin: 10px 5px;
+  padding: 10px 15px;
+  background-color: rgb(74, 87, 111);
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.orders-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.order-card {
+  border: 1px solid #444;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #797a9a;
+}

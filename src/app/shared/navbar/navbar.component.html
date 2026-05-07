@@ -1,0 +1,128 @@
+<nav class="navbar">
+
+ 
+  <div class="nav-left">
+  <div class="logo-wrapper">
+  <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+  <path d="M16 4L4 12L16 20L28 12L16 4Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <path d="M4 20L16 28L28 20" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <circle cx="16" cy="12" r="2" fill="currentColor"/>
+  </svg>
+  <h1 class="logo">
+  VASCA<span class="logo-accent"></span>
+  </h1>
+  </div>
+  </div>
+
+
+  <div class="nav-center">
+  <div class="search-box">
+  <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+  <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="1.8"/>
+  </svg>
+  <input
+   type="text"
+  [(ngModel)]="searchQuery"
+  placeholder="Search games..."
+  (keydown.enter)="search()"/>
+      
+     
+    </div>
+  </div>
+
+  
+  <ul class="nav-right">
+
+    
+    <li>
+      <a (click)="goToAllProducts()" class="link">
+      <svg class="link-icon" viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+       <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+       <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+       <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+       </svg>
+      <span>All Games</span>
+      </a>
+    </li>
+
+    <div class="nav-divider"></div>
+
+   
+    <li>
+     <div class="icon" (click)="goToProfile()">
+     <svg class="icon-svg" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M5 20V19C5 15.6863 7.68629 13 11 13H13C16.3137 13 19 15.6863 19 19V20" stroke="currentColor" stroke-width="1.5"/>
+       </svg>
+      <span class="icon-label">Profile</span>
+      </div>
+    </li>
+
+    <!-- 🔥 ADMIN DASHBOARD -->
+    <li *ngIf="isLoggedIn && user?.role === 'admin'">
+      <div class="icon admin-item" routerLink="/admin">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="icon-label">Admin</span>
+      </div>
+    </li>
+
+    
+    <li>
+      <div class="icon cart-item" (click)="goToCart()">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none">
+          <circle cx="9" cy="20" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="20" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M3 3H5L7 15H19L21 6H6" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="icon-label">Cart</span>
+        <span *ngIf="cartCount > 0" class="badge">
+          {{ cartCount }}
+        </span>
+      </div>
+    </li>
+
+  
+    <li>
+      <div class="icon wishlist-item" (click)="goToWishlist()">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="icon-label">Wishlist</span>
+        <span *ngIf="wishlistCount > 0" class="badge">
+          {{ wishlistCount }}
+        </span>
+      </div>
+    </li>
+
+    
+    <li *ngIf="isLoggedIn">
+      <button class="logout-btn" (click)="logout()">
+        <svg class="logout-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M15 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21H15" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 17L15 12L10 7" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="15" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span>Logout</span>
+      </button>
+    </li>
+
+  </ul>
+  <!-- If logged in -->
+<div *ngIf="user" class="user-info">
+  👤 {{ user.email }}
+</div>
+
+
+
+<div *ngIf="!user">
+ <span (click)="goToLogin()">Login</span>
+
+
+
+
+ 

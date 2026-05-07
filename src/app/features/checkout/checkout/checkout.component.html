@@ -1,0 +1,112 @@
+<h1 class="title">Address info</h1>
+
+
+<div *ngIf="!address" class="address-form">
+  <h2>Add Delivery Address</h2>
+
+  <div class="address-grid">
+    <input type="text" [(ngModel)]="name" name="name" placeholder="Full Name" required />
+    <input type="text" [(ngModel)]="phone" name="phone" placeholder="Phone Number" required />
+
+    <input type="text" [(ngModel)]="street" name="street" placeholder="Street / Apartment" class="full" required />
+
+    <input type="text" [(ngModel)]="city" name="city" placeholder="City" required />
+    <input type="text" [(ngModel)]="state" name="state" placeholder="State" required />
+
+    <input type="text" [(ngModel)]="pincode" name="pincode" placeholder="Pincode" class="full" required />
+  </div>
+
+  <button (click)="saveAddress()">Save Address</button>
+</div>
+
+
+<div *ngIf="address" class="delivery-address">
+  <h3>Delivery Address</h3>
+
+  <p><strong>{{address.name}}</strong></p>
+  <p>{{address.phone}}</p>
+  <p>{{address.street}}, {{address.city}}</p>
+  <p>{{address.pincode}}, {{address.state}}</p>
+
+  <button (click)="address = null">Change Address</button>
+</div>
+
+
+
+<div *ngIf="address">
+
+  <h2>Select Payment Method</h2>
+
+ <label>
+  <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="Credit Card" />
+  <span>Credit Card</span>
+</label>
+
+<label>
+  <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="UPI" />
+  <span>UPI</span>
+</label>
+
+<label>
+  <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="Cash on Delivery" />
+  <span>Cash on Delivery</span>
+</label>
+
+
+ 
+  <div *ngIf="paymentMethod === 'Credit Card'" class="payment-box">
+    <h3>Enter Card Details</h3>
+
+    <input type="text" placeholder="Card Number" [(ngModel)]="cardNumber" />
+    <input type="text" placeholder="Card Holder Name" [(ngModel)]="cardName" />
+
+    <div class="row">
+      <input type="text" placeholder="MM/YY" [(ngModel)]="expiry" />
+      <input type="text" placeholder="CVV" [(ngModel)]="cvv" />
+    </div>
+
+    <button 
+      [disabled]="!cardNumber || !cardName || !expiry || !cvv"
+      (click)="confirmPayment()">
+      Proceed to Pay
+    </button>
+  </div>
+
+
+  
+  <div *ngIf="paymentMethod === 'UPI'" class="payment-box">
+    <h3>Pay via UPI</h3>
+
+    <input type="text" placeholder="Enter UPI ID" [(ngModel)]="upiId" />
+
+    <button 
+      [disabled]="!upiId"
+      (click)="confirmPayment()">
+      Pay via UPI
+    </button>
+  </div>
+
+
+
+  <div *ngIf="paymentMethod === 'Cash on Delivery'" class="payment-box">
+    <h3>Cash on Delivery</h3>
+    <p>Pay when your order arrives.</p>
+
+    <button (click)="confirmPayment()">
+      Confirm Order
+    </button>
+  </div>
+
+</div>
+
+
+
+<div class="checkout-summary">
+  <h3>Total: ₹{{ totalAmount }}</h3>
+
+  <button 
+    [disabled]="!isPaymentConfirmed"
+    (click)="placeOrder()">
+    Place Order
+  </button>
+</div>

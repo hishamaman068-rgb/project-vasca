@@ -1,0 +1,78 @@
+<div class="orders" *ngIf="orders.length > 0; else noOrders">
+  <h2 class="page-title">My Orders</h2>
+  <div
+    *ngFor="let order of orders"
+    class="order-card"
+  >
+    <div class="order-top">
+      <div>
+        <h3>
+          Order ID:
+          {{ order.id }}
+        </h3>
+        <p>
+          {{ order.date | date:'medium' }}
+        </p>
+      </div>
+      <div
+        class="status"
+        [ngClass]="{
+          'pending':
+            order.status === 'Pending',
+          'shipped':
+            order.status === 'Shipped',
+          'delivered':
+            order.status === 'Delivered',
+          'cancelled':
+            order.status === 'Cancelled'
+        }"
+      >
+        {{ order.status || 'Pending' }}
+      </div>
+    </div>
+    <div
+      *ngFor="let item of order.items"
+      class="order-item"
+    >
+      <img
+        [src]="item.product.imageUrl"
+        alt="product image"
+      >
+      <div class="item-details">
+        <h4>
+          {{ item.product.name }}
+        </h4>
+        <p>
+          Price:
+          ₹{{ item.product.price }}
+        </p>
+        <p>
+          Quantity:
+          {{ item.quantity }}
+        </p>
+        <p>
+          Subtotal:
+          ₹{{
+            item.product.price *
+            item.quantity
+          }}
+        </p>
+      </div>
+    </div>
+
+    <div class="order-total">
+      <strong>Total:</strong>
+      ₹{{ order.total || 0 }}
+    </div>
+  </div>
+</div>
+<ng-template #noOrders>
+  <div class="empty-orders">
+    <h2>No Orders Yet</h2>
+    <p>
+      You haven’t placed any orders yet.
+    </p>
+
+  </div>
+
+</ng-template>

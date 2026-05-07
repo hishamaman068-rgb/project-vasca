@@ -1,0 +1,35 @@
+
+<h2 *ngIf="searchQuery" class="search-title">
+   Results for "{{ searchQuery }}"
+</h2>
+
+
+<div *ngIf="filteredProducts.length === 0" class="no-results">
+   No Games Found For "{{ searchQuery }}"
+</div>
+
+
+<div class="product-grid">
+
+ 
+  <div 
+    class="product-card" 
+    *ngFor="let product of filteredProducts"
+    (click)="goToProduct(product.id)"
+  >
+
+   
+    <img
+      [src]="product.imageUrl"
+      [alt]="product.name"
+      class="product-image"
+    />
+
+    <div class="product-info">
+      <h3 class="product-name">{{ product.name }}</h3>
+      <p class="price">₹{{ product.price }}</p>
+    </div>
+
+  </div>
+
+</div>

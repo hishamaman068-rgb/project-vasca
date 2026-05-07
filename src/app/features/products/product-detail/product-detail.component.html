@@ -1,0 +1,154 @@
+<div
+  class="product-detail"
+  *ngIf="product"
+>
+  <div class="image-container">
+
+    <img
+
+      [src]="product.imageUrl"
+
+      [alt]="product.name"
+
+      class="product-image"
+
+    />
+
+  
+    <div
+
+      class="wishlist-btn overlay"
+
+      (click)="toggleWishlist()"
+
+      [class.active]="isWishlisted"
+
+    >
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        [attr.stroke]="
+          isWishlisted
+            ? 'red'
+            : 'white'
+        "
+        [attr.fill]="
+          isWishlisted
+            ? 'red'
+            : 'none'
+        "
+        stroke-width="2"
+      >
+
+        <path
+          d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"
+        />
+
+      </svg>
+
+    </div>
+
+  </div>
+
+  <div class="product-info">
+
+    <h2>
+      {{ product.name }}
+    </h2>
+    <p>
+      {{ product.description }}
+    </p>
+    <p class="price">
+
+      ₹{{ product.price }}
+
+    </p>
+    <div class="stock-section">
+
+
+      <p
+        *ngIf="product.stock > 0"
+        class="in-stock"
+      >
+
+        In Stock :
+        {{ product.stock }}
+
+      </p>
+      <p
+        *ngIf="product.stock <= 0"
+        class="out-stock"
+      >
+
+        Out Of Stock
+
+      </p>
+
+    </div>
+
+    <div class="action-buttons">
+
+      <button
+
+        class="add-to-cart"
+
+        (click)="addToCart()"
+
+        [disabled]="
+          product.stock <= 0
+          ||
+          cartService.isInCart(product.id)
+        "
+        [class.disabled]="
+          product.stock <= 0
+          ||
+          cartService.isInCart(product.id)
+        "
+      >
+        {{
+          product.stock <= 0
+
+            ? 'Out Of Stock'
+
+            : cartService.isInCart(product.id)
+
+              ? 'In Cart'
+
+              : 'Add To Cart'
+
+        }}
+
+      </button>
+      <button
+
+        class="buy-now"
+
+        (click)="buyNow()"
+
+        [disabled]="
+          product.stock <= 0
+        "
+
+      >
+
+        {{
+
+          product.stock <= 0
+
+            ? 'Unavailable'
+
+            : 'Buy Now'
+
+        }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,91 @@
+<div class="user-container">
+
+  <!-- 👤 USER LIST -->
+  <div class="user-list">
+    <h2>All Users</h2>
+
+    <ul>
+      <li *ngFor="let user of users" (click)="viewUser(user)">
+
+        <div class="user-info">
+          <span class="user-name">{{ user.name }}</span>
+          <span class="user-email">{{ user.email }}</span>
+        </div>
+
+        <!-- 🔥 BLOCK BUTTON -->
+        <button
+          class="block-btn"
+          (click)="blockUser(user); $event.stopPropagation()"
+          [class.blocked-btn]="user.isBlocked"
+        >
+          {{ user.isBlocked ? 'Unblock' : 'Block' }}
+        </button>
+
+      </li>
+    </ul>
+  </div>
+
+  <!-- 📊 USER DETAILS -->
+  <div class="user-details" *ngIf="selectedUser">
+
+    <h3>{{ selectedUser.name }}</h3>
+
+    <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+
+    <!-- 🔥 STATUS BADGE -->
+    <p>
+      <strong>Status:</strong>
+      <span
+        [class.blocked]="selectedUser.isBlocked"
+        [class.active]="!selectedUser.isBlocked"
+      >
+        {{ selectedUser.isBlocked ? 'Blocked' : 'Active' }}
+      </span>
+    </p>
+
+    <!-- 📦 ORDERS -->
+    <h4>Orders</h4>
+
+    <div *ngIf="userOrders.length > 0; else noOrders">
+
+      <div *ngFor="let order of userOrders" class="order-card">
+
+        <p><strong>Order ID:</strong> {{ order.id }}</p>        
+        <p>Date: {{ order.date ? (order.date | date:'medium') : 'N/A' }}</p>
+        <div *ngFor="let item of order.items" class="order-item">
+
+          <img [src]="item.product.imageUrl" width="60">
+
+          <div>
+            <p>{{ item.product.name }}</p>
+            <p>₹{{ item.product.price }}</p>
+            <p>Qty: {{ item.quantity }}</p>
+          </div>
+
+        </div>
+
+        
+        <p>
+          Payment Method: <strong>{{ order.paymentMethod }}</strong>
+        </p>
+
+        <p *ngIf="order.paymentStatus === 'Paid'" class="paid">
+          Payment Status: Paid
+        </p>
+
+        <p *ngIf="order.paymentStatus === 'Pending'" class="pending">
+          Payment Status: Cash on Delivery
+        </p>
+
+      </div>
+
+    </div>
+
+    
+    <ng-template #noOrders>
+      <p>No orders found for this user.</p>
+    </ng-template>
+
+  </div>
+
+</div>

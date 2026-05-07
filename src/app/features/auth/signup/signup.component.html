@@ -1,0 +1,41 @@
+<div class="heading"><h1>VACA</h1></div>
+
+<div class="signup-container">
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+    <h2>Sign Up</h2>
+
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+    <input type="text" formControlName="name" placeholder="Full Name" />
+    <div *ngIf="signupForm.get('name')?.touched && signupForm.get('name')?.invalid" class="error-text">
+        <small *ngIf="signupForm.get('name')?.errors?.['required']">Name is required.</small>
+        <small *ngIf="signupForm.get('name')?.errors?.['minlength']">Name must be at least 3 characters.</small>
+    </div>
+
+    <input type="email" formControlName="email" placeholder="Email" />
+    <div *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid" class="error-text">
+        <small *ngIf="signupForm.get('email')?.errors?.['required']">Email is required.</small>
+        <small *ngIf="signupForm.get('email')?.errors?.['email']">Invalid email format.</small>
+    </div>
+
+    <input type="password" formControlName="password" placeholder="Password" />
+    <div *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid" class="error-text">
+        <small *ngIf="signupForm.get('password')?.errors?.['required']">Password is required.</small>
+        <small *ngIf="signupForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</small>
+    </div>
+
+    <input type="password" formControlName="confirmPassword" placeholder="Confirm Password" />
+    <div *ngIf="signupForm.get('confirmPassword')?.touched && (signupForm.get('confirmPassword')?.invalid || signupForm.errors?.['mismatch'])" class="error-text">
+        <small *ngIf="signupForm.get('confirmPassword')?.errors?.['required']">Confirm password is required.</small>
+        <small *ngIf="signupForm.errors?.['mismatch']">Passwords do not match.</small>
+    </div>
+
+    <button type="submit" [disabled]="signupForm.invalid">Signup</button>
+
+    <p class="signup-link">
+      Already have an account?
+      <a routerLink="/auth/login">Login</a>
+    </p>
+  </form>
+</div>
+

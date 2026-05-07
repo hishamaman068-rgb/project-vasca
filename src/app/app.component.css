@@ -1,0 +1,11 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #000; 
+}
+.page-content {
+  padding-top: 90px;
+}
+.page-content.no-padding {
+  padding-top: 0;
+}

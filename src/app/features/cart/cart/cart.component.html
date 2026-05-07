@@ -1,0 +1,45 @@
+<div class="cart-container" *ngIf="cartItems.length > 0; else empty">
+
+  <div class="cart-item" *ngFor="let item of cartItems">
+
+    <img [src]="item.product.imageUrl" alt="{{ item.product.name }}">
+
+    <div class="details">
+      <h3>{{ item.product.name }}</h3>
+      <p>₹{{ item.product.price }}</p>
+
+     
+      <div class="quantity-controls">
+        <button class="qty-btn" (click)="decrease(item.product.id)">−</button>
+        <span class="qty-number">{{ item.quantity }}</span>
+        <button class="qty-btn" (click)="increase(item.product.id)">+</button>
+      </div>
+
+      <button class="remove-btn" (click)="removeItem(item.product.id)">
+        Remove
+      </button>
+    </div>
+
+  </div>
+
+  <div class="cart-summary">
+    <h2>Total: ₹{{ getTotal() }}</h2>
+
+    <button class="checkout-btn" routerLink="/checkout">
+      Proceed To Payment
+    </button>
+  </div>
+
+</div>
+
+
+<ng-template #empty>
+  <div class="empty-cart">
+    <h1 align="center">Your cart is empty 🛒</h1>
+    <p>Add some games to get started!</p>
+
+    <button (click)="goToProducts()" class="browse-btn">
+      Browse Games
+    </button>
+  </div>
+</ng-template>

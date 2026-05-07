@@ -1,0 +1,203 @@
+// {
+//   "products": [
+//     {
+//       "id": 1,
+//       "name": "EA SPORTS FC 26",
+//       "description": "Authentic football experience with thousands of players and clubs.",
+//       "price": 8499,
+//       "imageUrl": "assets/jersey/fifa.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 2,
+//       "name": "Dying Light: The Beast",
+//       "description": "Open world zombie survival game.",
+//       "price": 8999,
+//       "imageUrl": "assets/jersey/beastisland.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 3,
+//       "name": "Battlefield 6",
+//       "description": "Modern warfare first-person shooter.",
+//       "price": 9999,
+//       "imageUrl": "assets/jersey/b6.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 4,
+//       "name": "Echoes of Aincrad",
+//       "description": "Fantasy RPG adventure game.",
+//       "price": 7199,
+//       "imageUrl": "assets/jersey/echos.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 5,
+//       "name": "PRAGMATA",
+//       "description": "Sci-fi adventure on a lunar station.",
+//       "price": 9499,
+//       "imageUrl": "assets/jersey/pragmata.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 6,
+//       "name": "007 First Light",
+//       "description": "James Bond action game.",
+//       "price": 14999,
+//       "imageUrl": "assets/jersey/firstlight.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 7,
+//       "name": "Marvel Fighting Souls",
+//       "description": "Marvel universe fighting game.",
+//       "price": 6199,
+//       "imageUrl": "assets/jersey/marveltoken.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 8,
+//       "name": "NBA 2K26",
+//       "description": "Basketball simulation game.",
+//       "price": 9199,
+//       "imageUrl": "assets/jersey/nk.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 9,
+//       "name": "Batman Dark Knight",
+//       "description": "Story-driven superhero game.",
+//       "price": 6999,
+//       "imageUrl": "assets/jersey/batman.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 10,
+//       "name": "WWE 2K26",
+//       "description": "Wrestling simulation game.",
+//       "price": 11999,
+//       "imageUrl": "assets/jersey/wwe.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 11,
+//       "name": "Forza Horizon 5",
+//       "description": "Open-world racing game.",
+//       "price": 7499,
+//       "imageUrl": "assets/jersey/froza.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 12,
+//       "name": "Spider-Man 2",
+//       "description": "Superhero open-world action game.",
+//       "price": 8899,
+//       "imageUrl": "assets/jersey/spiderman.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 13,
+//       "name": "Resident Evil",
+//       "description": "Classic survival horror.",
+//       "price": 2599,
+//       "imageUrl": "assets/jersey/residentevil.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 14,
+//       "name": "Crimson Desert",
+//       "description": "Fantasy action RPG.",
+//       "price": 3499,
+//       "imageUrl": "assets/jersey/crimsondesert.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 15,
+//       "name": "South of Midnight",
+//       "description": "Narrative action-adventure.",
+//       "price": 8599,
+//       "imageUrl": "assets/jersey/southof.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 16,
+//       "name": "The Occultist",
+//       "description": "First-person thriller.",
+//       "price": 5499,
+//       "imageUrl": "assets/jersey/occulist.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 17,
+//       "name": "MotoGP 26",
+//       "description": "Motorbike racing simulation.",
+//       "price": 5999,
+//       "imageUrl": "assets/jersey/motogp.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 18,
+//       "name": "Diablo IV",
+//       "description": "Action RPG dungeon crawler.",
+//       "price": 2999,
+//       "imageUrl": "assets/jersey/diablo.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 19,
+//       "name": "Darwin's Paradox",
+//       "description": "Cinematic puzzle adventure.",
+//       "price": 3999,
+//       "imageUrl": "assets/jersey/drawins.avif",
+//       "stock": 25
+//     },
+//     {
+//       "id": 20,
+//       "name": "PUBG",
+//       "description": "Battle Royale shooter.",
+//       "price": 8999,
+//       "imageUrl": "assets/jersey/pubgg.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 21,
+//       "name": "Valorant",
+//       "description": "Tactical FPS shooter.",
+//       "price": 5999,
+//       "imageUrl": "assets/jersey/valoo.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 22,
+//       "name": "Black Myth Wukong",
+//       "description": "Mythology-based action RPG.",
+//       "price": 7999,
+//       "imageUrl": "assets/jersey/bw.png",
+//       "stock": 25
+//     },
+//     {
+//       "id": 23,
+//       "name": "GTA V",
+//       "description": "Open-world crime game.",
+//       "price": 4999,
+//       "imageUrl": "assets/jersey/gta.png",
+//       "stock": 25
+//     }
+//   ],
+
+//   "users": [
+//     {
+//       "id": 1,
+//       "name": "Admin User",
+//       "email": "admin@example.com",
+//       "password": "admin",
+//       "role": "admin",
+//       "isBlocked": false
+//     }
+//   ],
+
+//   "wishlist": [],
+//   "cart": [],
+//   "orders": []
+// }

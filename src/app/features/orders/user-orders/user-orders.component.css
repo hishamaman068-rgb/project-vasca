@@ -1,0 +1,158 @@
+.orders {
+
+  padding: 40px;
+
+  min-height: 100vh;
+
+  background: #f5f7fb;
+
+  font-family: 'Poppins', sans-serif;
+
+}
+.page-title {
+
+  font-size: 34px;
+
+  margin-bottom: 30px;
+
+  font-weight: 700;
+
+  color: #111;
+
+}
+
+.order-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.08);
+
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.status {
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+
+}
+
+.pending {
+
+  background: #ff9800;
+
+}
+
+
+.shipped {
+
+  background: #2196f3;
+
+}
+
+
+.delivered {
+
+  background: #4caf50;
+
+}
+
+
+.cancelled {
+
+  background: #f44336;
+
+}
+
+
+.order-item {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #eee;
+
+}
+
+
+.order-item img {
+
+  width: 90px;
+
+  height: 90px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+}
+
+
+.item-details h4 {
+
+  margin-bottom: 10px;
+
+  font-size: 18px;
+
+}
+
+.item-details p {
+
+  color: #666;
+
+  margin-bottom: 5px;
+
+}
+
+
+.order-total {
+
+  text-align: right;
+
+  margin-top: 20px;
+
+  font-size: 22px;
+
+  font-weight: 700;
+
+  color: #ff6a00;
+
+}
+
+
+.empty-orders {
+
+  text-align: center;
+
+  padding-top: 120px;
+
+}
+
+.empty-orders h2 {
+
+  font-size: 34px;
+
+  margin-bottom: 10px;
+
+}
+
+.empty-orders p {
+
+  color: #777;
+
+}

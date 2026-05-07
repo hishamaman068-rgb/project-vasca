@@ -1,0 +1,89 @@
+<div class="hero">
+
+  
+  <video
+    class="bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+  >
+    <source
+      src="assets/jersey/ad2.MP4"
+      type="video/mp4"
+    />
+  </video>
+
+ 
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+
+  
+    <h1>VASCA</h1>
+    <p>
+      “VASCA is a modern gaming store
+      offering high-quality game CDs
+      and digital titles, built for
+      players who demand performance,
+      excitement, and next-level
+      entertainment.”
+    </p>
+
+    <div class="buttons">
+
+      <button
+        (click)="goToProducts()"
+      >
+        Manage Products
+      </button>
+
+      <button
+        (click)="goToUsers()"
+      >
+        Manage Users
+      </button>
+
+      <button
+        (click)="goToOrders()"
+      >
+        Manage Orders
+      </button>
+
+      <button
+        class="logout-btn"
+        (click)="logout()"
+      >
+        Logout
+      </button>
+
+    </div>
+    <div class="dashboard-stats">
+      <div class="stat-card">
+        <h3>Total Products</h3>
+        <h2>{{ totalProducts }}</h2>
+
+      </div>
+
+    
+      <div class="stat-card">
+        <h3>Total Users</h3>
+        <h2>{{ totalUsers }}</h2>
+      </div>
+      <div class="stat-card">
+        <h3>Total Orders</h3>
+        <h2>{{ totalOrders }}</h2>
+      </div>
+      <div class="stat-card">
+
+        <h3>Total Revenue</h3>
+
+        <h2>₹{{ totalRevenue }}</h2>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

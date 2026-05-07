@@ -1,0 +1,90 @@
+<div class="login-page">
+  <video
+  #bgVideo
+  autoplay
+  muted
+  loop
+  playsinline
+  class="bg-video"
+>
+
+  <source
+    src="assets/jersey/ad1.MP4"
+    type="video/mp4"
+  >
+
+</video>
+
+<button
+  class="sound-btn"
+  (click)="toggleSound(bgVideo)"
+>
+
+  {{ isMuted ? '🔇' : '🔊' }}
+
+</button>
+
+  <div class="video-overlay"></div>
+
+  <div class="login-wrapper">
+    <div class="heading">
+      <h1></h1>
+    </div>
+    <div class="login-container">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <h2>Login</h2>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Email"
+        />
+
+        <div
+          *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
+          class="error-text"
+        >
+          <small *ngIf="loginForm.get('email')?.errors?.['required']">
+            Email is required.
+          </small>
+
+          <small *ngIf="loginForm.get('email')?.errors?.['email']">
+            Invalid email format.
+          </small>
+        </div>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Password"
+        />
+        <div
+          *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+          class="error-text"
+        >
+          <small *ngIf="loginForm.get('password')?.errors?.['required']">
+            Password is required.
+          </small>
+        </div>
+        <button
+          type="submit"
+          [disabled]="loginForm.invalid"
+        >
+          Login
+        </button>
+
+      
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <p class="signup-link">
+          Don't have an account?
+          <a routerLink="/auth/signup">Sign up</a>
+        </p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

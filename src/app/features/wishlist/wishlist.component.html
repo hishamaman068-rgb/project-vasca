@@ -1,0 +1,19 @@
+<h1 align="center">Wishlist</h1>
+
+<!-- EMPTY STATE -->
+<div *ngIf="wishlistItems.length === 0" class="empty-wishlist">
+  <p>No items in wishlist </p>
+
+  <!-- 🔥 BUTTON TO GO BACK -->
+  <button (click)="goToProducts()" class="back-btn">
+    Browse Games
+  </button>
+</div>
+
+<!-- GRID -->
+<div class="wishlist-grid" *ngIf="wishlistItems.length > 0">
+  <app-product-card
+    *ngFor="let product of wishlistItems"
+    [product]="product">
+  </app-product-card>
+</div>
